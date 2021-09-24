@@ -21,6 +21,7 @@ Edit the composer.json file and add the following section to specify:
             "magento/module-catalog": {
                 "Catalog-RabbitMQ: product_action_attribute.update and product_action_attribute.website.update conversion to amqp": "https://raw.githubusercontent.com/magemojo/m2-patches/main/module-catalog.patch"
           }    
+    }
 ```
 Text is added in the "extra": { section, with following content:
 
@@ -38,6 +39,16 @@ Update the composer.lock file. The lock file tracks which patches have been appl
 ```
 composer update --lock
 ```
+
+When this is done, double-check if the RabbitMQ container is up and configured properly:
+https://magemojo.com/kb/best-practices/configuring-rabbitmq/
+
+If everything is ready, the last step is to push setup:upgrade so Magento can generate queue within RabbitMQ service.
+```
+php bin/magento setup:upgrade --keep-generated
+php bin/magento setup:di:compile
+```
+Or if you have a custom deployment script or doing that externally.
 
 # Magento2-Media-RabbitMQ
 Filenames: module-media-content-synchronization.patch,module-media-gallery-renditions.patch,module-media-gallery-synchronization.patch,module-media-storage.patch <BR>
@@ -67,14 +78,15 @@ Edit the composer.json file and add the following section to specify:
             "magento/module-media-storage": {
                 "Media-RabbitMQ: media.storage.catalog.image.resize conversion to amqp": "https://raw.githubusercontent.com/magemojo/m2-patches/main/module-media-storage.patch"
             }
-          }    
+          }
+      }     
 ```
 Text is added in the "extra": { section, with following content:
 
 Explanations: <BR>
 Module: "magento/module-name"   ← That’s the Magento 2 Core module we are patching <BR>
-Title: We link this with internal subject name. <BR>
-URL to patch: That’s link from above and our demo repository. <BR>
+Title: We link this with the internal subject name. <BR>
+URL to patch: That’s the link from above and our demo repository. <BR>
 <BR>
 Apply the patch. Use the -v option only if you want to see debugging information.
 ```
@@ -85,3 +97,13 @@ Update the composer.lock file. The lock file tracks which patches have been appl
 ```
 composer update --lock
 ```
+
+When this is done, double-check if the RabbitMQ container is up and configured properly:
+https://magemojo.com/kb/best-practices/configuring-rabbitmq/
+
+If everything is ready, the last step is to push setup:upgrade so Magento can generate queue within RabbitMQ service.
+```
+php bin/magento setup:upgrade --keep-generated
+php bin/magento setup:di:compile
+```
+Or if you have a custom deployment script or doing that externally.
