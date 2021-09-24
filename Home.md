@@ -3,7 +3,7 @@ Welcome to the m2-patches wiki!
 On this page, you can find useful info on how to apply certain patches.
 
 # Magento2-Catalog-RabbitMQ
-Filename: module-catalog.patch
+Filename: module-catalog.patch <BR>
 Patch to convert product_action_attribute.update and product_action_attribute.website.update consumers from MySQL to RabbitMQ Broker
 
 -- To apply patch --
@@ -40,7 +40,7 @@ composer update --lock
 ```
 
 # Magento2-Media-RabbitMQ
-Filenames: module-media-content-synchronization.patch,module-media-gallery-renditions.patch,module-media-gallery-synchronization.patch,module-media-storage.patch
+Filenames: module-media-content-synchronization.patch,module-media-gallery-renditions.patch,module-media-gallery-synchronization.patch,module-media-storage.patch <BR>
 Patch to convert media.content.synchronization, media.storage.catalog.image.resize, media.gallery.synchronization and media.gallery.renditions.update consumers from MySQL to RabbitMQ Broker
 
 -- To apply patch --
