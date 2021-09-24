@@ -2,7 +2,8 @@ Welcome to the m2-patches wiki!
 
 On this page, you can find useful info on how to apply certain patches.
 
-# Magento2-Catalog-RabbitMQ (module-catalog.patch)
+# Magento2-Catalog-RabbitMQ
+Filename: module-catalog.patch
 Patch to convert product_action_attribute.update and product_action_attribute.website.update consumers from MySQL to RabbitMQ Broker
 
 -- To apply patch --
@@ -38,7 +39,8 @@ Update the composer.lock file. The lock file tracks which patches have been appl
 composer update --lock
 ```
 
-# Magento2-Media-RabbitMQ (module-media-content-synchronization.patch,module-media-gallery-renditions.patch,module-media-gallery-synchronization.patch,module-media-storage.patch)
+# Magento2-Media-RabbitMQ
+Filenames: module-media-content-synchronization.patch,module-media-gallery-renditions.patch,module-media-gallery-synchronization.patch,module-media-storage.patch
 Patch to convert media.content.synchronization, media.storage.catalog.image.resize, media.gallery.synchronization and media.gallery.renditions.update consumers from MySQL to RabbitMQ Broker
 
 -- To apply patch --
