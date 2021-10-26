@@ -190,7 +190,7 @@ Edit the composer.json file and add the following section to specify:
         "magento-force": "override",
         "patches": {
             "magento/module-import-export": {
-                "Import-Export-RabbitMQ: exportProcessor conversion to amqp": "https://raw.githubusercontent.com/magemojo/m2-patches/main/module-catalog.patch"
+                "Import-Export-RabbitMQ: exportProcessor conversion to amqp": "https://raw.githubusercontent.com/magemojo/m2-patches/main/module-import-export.patch"
           }    
     }
 ```
