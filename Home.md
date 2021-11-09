@@ -67,13 +67,13 @@ Edit the composer.json file and add the following section to specify:
         "magento-force": "override",
         "patches": {
             "magento/module-media-gallery-synchronization": {
-                "Media-RabbitMQ: media.gallery.synchronization conversion to amqp": "https://raw.githubusercontent.com/magemojo/m2-patches/main/module-media-content-synchronization.patch"
+                "Media-RabbitMQ: media.gallery.synchronization conversion to amqp": "https://raw.githubusercontent.com/magemojo/m2-patches/main/module-media-gallery-synchronization.patch"
             },
             "magento/module-media-gallery-renditions": {
                 "Media-RabbitMQ: media.gallery.renditions.update conversion to amqp": "https://raw.githubusercontent.com/magemojo/m2-patches/main/module-media-gallery-renditions.patch"
             },
             "magento/module-media-content-synchronization": {
-                "Media-RabbitMQ: media.content.synchronization conversion to amqp": "https://raw.githubusercontent.com/magemojo/m2-patches/main/module-media-gallery-synchronization.patch"
+                "Media-RabbitMQ: media.content.synchronization conversion to amqp": "https://raw.githubusercontent.com/magemojo/m2-patches/main/module-media-content-synchronization.patch"
             },
             "magento/module-media-storage": {
                 "Media-RabbitMQ: media.storage.catalog.image.resize conversion to amqp": "https://raw.githubusercontent.com/magemojo/m2-patches/main/module-media-storage.patch"
