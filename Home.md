@@ -360,3 +360,62 @@ When this is done you may need to execute:
 php bin/magento setup:upgrade --keep-generated
 php bin/magento setup:di:compile
 ```
+
+# Magento2-MDVA-43443-Security-Patch
+
+For versions 2.3.3-p1 - 2.3.4:<BR>
+Filenames: MDVA-43443_EE_2.3.4_magento-framework.patch<BR>
+Filenames: MDVA-43443_EE_2.3.4_magento-module-email.patch<BR>
+
+For versions 2.3.4-p2 - 2.4.2-p2:<BR>
+Filenames: MDVA-43443_EE_2.4.2-p2_magento-framework.patch<BR>
+Filenames: MDVA-43443_EE_2.4.2-p2_magento-module-email.patch<BR>
+
+For versions 2.4.3 - 2.4.3-p1:<BR>
+Filenames: MDVA-43443_EE_2.4.3-p1_magento-framework.patch<BR>
+Filenames: MDVA-43443_EE_2.4.3-p1_magento-module-email.patch<BR>
+
+Patch decsription: https://support.magento.com/hc/en-us/articles/4426353041293-Security-updates-available-for-Adobe-Commerce-APSB22-12- 
+
+-- To apply patch --
+
+The cweagans/composer-patches plugin should already be installed since this patch requires <a href="https://github.com/magemojo/m2-patches/wiki#magento2-mdva-43395-security-patch">MDVA-43395</a>
+
+Edit the composer.json file and add the following section to specify (Make sure you are using correct version according to above):
+```
+ "extra": {
+        "magento-force": "override",
+        "patches": {
+            "magento/framework": {
+                "MDVA-43395": "https://raw.githubusercontent.com/magemojo/m2-patches/main/MDVA-43395_magento-framework.patch",
+                "MDVA-43443": "https://raw.githubusercontent.com/magemojo/m2-patches/main/MDVA-43443_EE_2.4.3-p1_magento-framework.patch"
+            },
+            "magento/module-email": {
+                "MDVA-43395": "https://raw.githubusercontent.com/magemojo/m2-patches/main/MDVA-43395_magento-module-email.patch",
+                "MDVA-43443": "https://raw.githubusercontent.com/magemojo/m2-patches/main/MDVA-43443_EE_2.4.3-p1_magento-module-email.patch"
+            }
+        }
+    }
+```
+Text is added in the "extra": { section, with following content:
+
+Explanations: <BR>
+Module: "magento/module-name"   ← That’s the Magento 2 Core module we are patching <BR>
+Title: We link this with internal subject name. <BR>
+URL to patch: That’s link from above and our demo repository. <BR>
+<BR>
+Apply the patch. Use the -v option only if you want to see debugging information.
+```
+composer -v install
+```
+
+Update the composer.lock file. The lock file tracks which patches have been applied to each  Composer package in an object.
+```
+composer update --lock
+```
+
+When this is done you may need to execute:
+```
+php bin/magento setup:upgrade --keep-generated
+php bin/magento setup:di:compile
+```
