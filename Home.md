@@ -419,3 +419,46 @@ When this is done you may need to execute:
 php bin/magento setup:upgrade --keep-generated
 php bin/magento setup:di:compile
 ```
+# Magento2-Framework-Setup-Declaration-Schema-Dto-Table
+Filename: 2-4-4-db-status-fix.patch <BR>
+Patch to fix magento/framework/Setup/Declaration/Schema/Dto/Table.php and remove 'charset' => $this->getCharset(), from file based on https://github.com/magento/magento2/issues/35671
+
+-- To apply patch --
+
+Add the cweagans/composer-patches plugin to the composer.json file.
+```
+composer require cweagans/composer-patches
+```
+
+Edit the composer.json file and add the following section to specify:
+```
+    "extra": {
+        "magento-force": "override",
+        "patches": {
+            "magento/framework": {
+                "Magento2-Framework-Setup-Declaration-Schema-Dto-Table: Patch to fix magento/framework/Setup/Declaration/Schema/Dto/Table.php and remove 'charset' => $this->getCharset(), from file based on https://github.com/magento/magento2/issues/35671": "https://raw.githubusercontent.com/magemojo/m2-patches/main/2-4-4-db-status-fix.patch"
+          }    
+    }
+```
+Text is added in the "extra": { section, with following content:
+
+Explanations: <BR>
+Module: "magento/module-name"   ← That’s the Magento 2 Core module we are patching <BR>
+Title: We link this with internal subject name. <BR>
+URL to patch: That’s link from above and our demo repository. <BR>
+<BR>
+Apply the patch. Use the -v option only if you want to see debugging information.
+```
+composer -v install
+```
+
+Update the composer.lock file. The lock file tracks which patches have been applied to each  Composer package in an object.
+```
+composer update --lock
+```
+
+When this is done you may need to execute:
+```
+php bin/magento setup:upgrade --keep-generated
+php bin/magento setup:di:compile
+```
