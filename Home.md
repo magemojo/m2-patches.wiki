@@ -502,6 +502,8 @@ Update the composer.lock file. The lock file tracks which patches have been appl
 composer update --lock
 ```
 
+Our patch just adds includeSubDomains to the Strict-Transport-Security header value with a maximum age. If you need your custom values, please use https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security article, fork our patch and adjust it per your requirements.
+
 When this is done, you may need to execute:
 ```
 php bin/magento config:set web/secure/enable_hsts 1
