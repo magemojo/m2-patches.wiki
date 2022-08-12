@@ -480,7 +480,7 @@ Edit the composer.json file and add the following section to specify:
     "extra": {
         "magento-force": "override",
         "patches": {
-            "magento/store": {
+            "magento/module-store": {
                 "Magento2-Store-HSTS-Strict-Transport-Security-header-value-patch: Patch to fix vendor/magento/module-store/Model/HeaderProvider/Hsts.php hardcoded header values https://github.com/magento/magento2/blob/2.4-develop/app/code/Magento/Store/Model/HeaderProvider/Hsts.php#L28-L29 with option includeSubDomains. If this optional parameter is specified, this rule applies to all of the site's subdomains as well.": "https://raw.githubusercontent.com/magemojo/m2-patches/main/module-store.patch"
           }    
     }
