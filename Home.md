@@ -462,3 +462,49 @@ When this is done you may need to execute:
 php bin/magento setup:upgrade --keep-generated
 php bin/magento setup:di:compile
 ```
+
+# Magento2-Store-HSTS-Strict-Transport-Security-header-value-patch
+Filename: module-store.patch <BR>
+Patch to fix vendor/magento/module-store/Model/HeaderProvider/Hsts.php hardcoded header values https://github.com/magento/magento2/blob/2.4-develop/app/code/Magento/Store/Model/HeaderProvider/Hsts.php#L28-L29 with option includeSubDomains
+If this optional parameter is specified, this rule applies to all of the site's subdomains as well.
+
+-- To apply patch --
+
+Add the cweagans/composer-patches plugin to the composer.json file.
+```
+composer require cweagans/composer-patches
+```
+
+Edit the composer.json file and add the following section to specify:
+```
+    "extra": {
+        "magento-force": "override",
+        "patches": {
+            "magento/store": {
+                "Magento2-Store-HSTS-Strict-Transport-Security-header-value-patch: Patch to fix vendor/magento/module-store/Model/HeaderProvider/Hsts.php hardcoded header values https://github.com/magento/magento2/blob/2.4-develop/app/code/Magento/Store/Model/HeaderProvider/Hsts.php#L28-L29 with option includeSubDomains. If this optional parameter is specified, this rule applies to all of the site's subdomains as well.": "https://raw.githubusercontent.com/magemojo/m2-patches/main/module-store.patch"
+          }    
+    }
+```
+Text is added in the "extra": { section, with following content:
+
+Explanations: <BR>
+Module: "magento/module-name"   ← That’s the Magento 2 Core module we are patching <BR>
+Title: We link this with the internal subject name. <BR>
+URL to patch: That’s link from above and our demo repository. <BR>
+<BR>
+Apply the patch. Use the -v option only if you want to see debugging information.
+```
+composer -v install
+```
+
+Update the composer.lock file. The lock file tracks which patches have been applied to each  Composer package in an object.
+```
+composer update --lock
+```
+
+When this is done, you may need to execute:
+```
+php bin/magento config:set web/secure/enable_hsts 1
+php bin/magento setup:upgrade --keep-generated
+php bin/magento setup:di:compile
+```
